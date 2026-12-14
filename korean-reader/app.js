@@ -2,6 +2,13 @@
 (()=>{
 'use strict';
 const BUILTINS={
+ "office-request":{"layoutPage":"archive-view.html?file=office-request","zh":"金代理，烦请协助工作","ko":"김 대리님 업무 협조 요청 드립니다","author":"RQ","part":"正文","translation":"ko-only"},
+ "hot-day":{"layoutPage":"archive-view.html?file=hot-day","zh":"天气很热，你又轻浮","ko":"날은 덥고 너는 헤프고","author":"RQ","part":"正文","translation":"ko-only"},
+ "military-love":{"layoutPage":"archive-view.html?file=military-love","zh":"一末上初的多忙之爱","ko":"일말상초 다망사","author":"RQ","part":"正文","translation":"ko-only"},
+ "house-rose-setting":{"layoutPage":"archive-view.html?file=house-rose-setting","zh":"House Of Rose","ko":"House Of Rose","author":"낭창인생(NC)","series":"House Of Rose","part":"原文件 House Of Rose","index":0,"translation":"ko-only"},
+ "live-right":{"layoutPage":"archive-view.html?file=live-right","zh":"好好生活吧","ko":"똑바로 살자","author":"RQ","part":"正文","translation":"ko-only"},
+ "what-is-love":{"layoutPage":"archive-view.html?file=what-is-love","zh":"爱情是什么？","ko":"사랑이 뭔데?","author":"RQ","part":"正文","translation":"ko-only"},
+ "reply-2019-1":{"layoutPage":"archive-view.html?file=reply-2019-1","zh":"请回答2019","ko":"응답하라 2019(1)","author":"연연","series":"请回答2019","part":"1","index":1,"translation":"ko-only"},
  "transfer-love-1":{layoutPage:"transfer-love/01.html",zh:"换乘恋爱（1）",ko:"환승연애(1)",author:"샛별",series:"换乘恋爱",part:"换乘恋爱（1）",count:236,index:1},
  "transfer-love-2":{layoutPage:"transfer-love/02.html",zh:"换乘恋爱（2）",ko:"환승연애(2)",author:"샛별",series:"换乘恋爱",part:"换乘恋爱（2）",count:277,index:2},
  'groomsman':{path:'groomsman.json',zh:'伴郎',ko:'들러리',author:'다이빈',count:103,part:'正文',translation:'zh-complete'},
@@ -174,7 +181,7 @@ function openBook(key,push=true){
   const title=document.createElement('strong');title.textContent=partTitle(b);
   const meta=document.createElement('span');meta.className='book-meta';
   meta.textContent=(b.count||'?')+' 段 · '+(id===get('last-story',null)?'上次阅读 · ':'')+
-   (['partial-ko-original','ko-only','partial-zh'].includes(b.translation)?'部分待译':'中文');
+   (b.translation==='ko-only'?'韩文原文 · 待翻译':['partial-ko-original','partial-zh'].includes(b.translation)?'部分待译':'中文');
   const action=document.createElement('span');action.className='book-action';
   action.textContent=id===get('last-story',null)?'继续阅读':'开始阅读';
   info.append(title,meta);btn.append(info,action);
