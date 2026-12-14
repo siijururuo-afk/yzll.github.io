@@ -2,9 +2,17 @@
 (()=>{
 'use strict';
 const BUILTINS={
+ "house-rose-main":{"layoutPage":"archive-view.html?file=house-rose-main","zh":"House Of Rose","ko":"[승석] House Of Rose","author":"낭창인생(NC)","series":"House Of Rose","part":"原文件（无编号）","index":1,"translation":"ko-only"},
+ "house-rose-1":{"layoutPage":"archive-view.html?file=house-rose-1","zh":"House Of Rose","ko":"[승석] House Of Rose","author":"낭창인생(NC)","series":"House Of Rose","part":"原文件 (1)","index":2,"translation":"ko-only"},
+ "house-rose-2":{"layoutPage":"archive-view.html?file=house-rose-2","zh":"House Of Rose","ko":"[승석] House Of Rose","author":"낭창인생(NC)","series":"House Of Rose","part":"原文件 (2)","index":3,"translation":"ko-only"},
+ "house-rose-3":{"layoutPage":"archive-view.html?file=house-rose-3","zh":"House Of Rose","ko":"[승석] House Of Rose","author":"낭창인생(NC)","series":"House Of Rose","part":"原文件 (3)","index":4,"translation":"ko-only"},
+ "house-rose-4":{"layoutPage":"archive-view.html?file=house-rose-4","zh":"House Of Rose","ko":"[승석] House Of Rose","author":"낭창인생(NC)","series":"House Of Rose","part":"原文件 (4)","index":5,"translation":"ko-only"},
+ "your-way":{"layoutPage":"archive-view.html?file=your-way","zh":"随你心意","ko":"네맘대로","author":"RQ","part":"正文","translation":"ko-only"},
+ "transfer-love-3":{"layoutPage":"archive-view.html?file=transfer-love-zh-03","zh":"换乘恋爱（3）","ko":"환승연애(3)","author":"샛별","series":"换乘恋爱","part":"换乘恋爱（3）","count":264,"index":3,"translation":"zh-complete"},
+ "transfer-love-4":{"layoutPage":"archive-view.html?file=transfer-love-zh-04","zh":"换乘恋爱（4）","ko":"환승연애(4)","author":"샛별","series":"换乘恋爱","part":"换乘恋爱（4）","count":269,"index":4,"translation":"zh-complete"},
  "office-request":{"layoutPage":"archive-view.html?file=office-request","zh":"金代理，烦请协助工作","ko":"김 대리님 업무 협조 요청 드립니다","author":"RQ","part":"正文","translation":"ko-only"},
  "hot-day":{"layoutPage":"archive-view.html?file=hot-day","zh":"天气很热，你又轻浮","ko":"날은 덥고 너는 헤프고","author":"RQ","part":"正文","translation":"ko-only"},
- "military-love":{"layoutPage":"archive-view.html?file=military-love","zh":"一末上初的多忙之爱","ko":"일말상초 다망사","author":"RQ","part":"正文","translation":"ko-only"},
+ "military-love":{"layoutPage":"archive-view.html?file=military-love","zh":"일말상초 다망사","ko":"일말상초 다망사","author":"RQ","part":"正文","translation":"ko-only"},
  "house-rose-setting":{"layoutPage":"archive-view.html?file=house-rose-setting","zh":"House Of Rose","ko":"House Of Rose","author":"낭창인생(NC)","series":"House Of Rose","part":"原文件 House Of Rose","index":0,"translation":"ko-only"},
  "live-right":{"layoutPage":"archive-view.html?file=live-right","zh":"好好生活吧","ko":"똑바로 살자","author":"RQ","part":"正文","translation":"ko-only"},
  "what-is-love":{"layoutPage":"archive-view.html?file=what-is-love","zh":"爱情是什么？","ko":"사랑이 뭔데?","author":"RQ","part":"正文","translation":"ko-only"},
