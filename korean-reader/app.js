@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const BUILTINS={
- "transfer-love-5":{"layoutPage":"archive-view.html?file=transfer-love-ko-05","zh":"换乘恋爱 · 第5篇","ko":"환승연애(5)","author":"샛별","series":"换乘恋爱","part":"第5篇","index":5,"total":12,"translation":"ko-only"},
+ "transfer-love-5":{"layoutPage":"archive-view.html?file=transfer-love-zh-05","zh":"换乘恋爱 · 第5篇","ko":"환승연애(5)","author":"샛별","series":"换乘恋爱","part":"第5篇","index":5,"total":12,"translation":"zh-complete","count":309},
  "transfer-love-6":{"layoutPage":"archive-view.html?file=transfer-love-ko-06","zh":"换乘恋爱 · 第6篇","ko":"환승연애(6)","author":"샛별","series":"换乘恋爱","part":"第6篇","index":6,"total":12,"translation":"ko-only"},
  "transfer-love-7":{"layoutPage":"archive-view.html?file=transfer-love-ko-07","zh":"换乘恋爱 · 第7篇","ko":"환승연애(7)","author":"샛별","series":"换乘恋爱","part":"第7篇","index":7,"total":12,"translation":"ko-only"},
  "transfer-love-8":{"layoutPage":"archive-view.html?file=transfer-love-ko-08","zh":"换乘恋爱 · 第8篇","ko":"환승연애(8)","author":"샛별","series":"换乘恋爱","part":"第8篇","index":8,"total":12,"translation":"ko-only"},
