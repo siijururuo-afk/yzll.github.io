@@ -1,1 +1,62 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>原文阅读</title><style>body{margin:0;background:white;color:#222;font:15px system-ui}nav{padding:12px 18px;border-bottom:1px solid #ddd;display:flex;gap:20px;align-items:center}a{color:inherit}iframe{border:0;width:100%;height:calc(100vh - 55px);display:block}#status{padding:20px}</style><nav><a href="../">返回书架</a><a href="#" id="back">返回上一页</a><span id="label">原文存档 · 待翻译</span></nav><div id="status">加载中…</div><iframe title="小说原文" id="frame" sandbox="allow-same-origin allow-presentation" hidden></iframe><script>document.getElementById("back").onclick=e=>{e.preventDefault();history.back()};(async()=>{const id=new URLSearchParams(location.search).get("file");if(!/^[a-z0-9-]+$/.test(id||""))throw Error("无效文件");const root="archive/"+id;let response=await fetch(root+".html");let html;if(response.ok){html=await response.text()}else{const m=await fetch(root+".json");if(!m.ok)throw Error("原文未上传");const parts=await m.json();html=(await Promise.all(parts.map(async p=>{const r=await fetch(p);if(!r.ok)throw Error("文件分片缺失");return r.text()}))).join("")}if(id.startsWith("transfer-love-zh-"))document.getElementById("label").textContent="中文版";const frame=document.getElementById("frame");frame.srcdoc=html;frame.hidden=false;document.getElementById("status").hidden=true})().catch(e=>document.getElementById("status").textContent=e.message)</script></html>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小说阅读</title>
+<style>body{margin:0;background:white;color:#222;font:15px system-ui}nav{padding:12px 18px;border-bottom:1px solid #ddd;display:flex;gap:20px;align-items:center}a{color:inherit}iframe{border:0;width:100%;height:calc(100vh - 55px);display:block}#status{padding:20px}</style>
+<nav><a href="../">返回书架</a><a href="#" id="back">返回上一页</a><span id="label">原文存档 · 待翻译</span></nav>
+<div id="status">加载中…</div>
+<iframe title="小说正文" id="frame" sandbox="allow-same-origin allow-presentation" hidden></iframe>
+<script>
+document.getElementById('back').onclick=e=>{e.preventDefault();history.back()};
+const safeId=id=>/^[a-z0-9-]+$/.test(id||'');
+async function readText(path){const r=await fetch(path);if(!r.ok)throw Error('文件加载失败：'+path);return r.text()}
+async function readOriginal(id){
+ if(!safeId(id))throw Error('无效原文文件');
+ const r=await fetch('archive/'+id+'.html');
+ if(r.ok)return r.text();
+ const parts=JSON.parse(await readText('archive/'+id+'.json'));
+ if(!Array.isArray(parts)||!parts.every(p=>/^archive\/[a-z0-9-]+\.part-\d+\.txt$/.test(p)))throw Error('无效原文分片');
+ return (await Promise.all(parts.map(readText))).join('');
+}
+async function fontData(path){
+ const r=await fetch(path);if(!r.ok)throw Error('中文字体加载失败');
+ const bytes=new Uint8Array(await r.arrayBuffer());let binary='';
+ for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ return btoa(binary);
+}
+(async()=>{
+ const id=new URLSearchParams(location.search).get('file');
+ if(!safeId(id))throw Error('无效文件');
+ let html;
+ if(id.startsWith('transfer-love-zh-')){
+  const manifest=JSON.parse(await readText('archive/'+id+'.json'));
+  if(Array.isArray(manifest)){
+   if(!manifest.every(p=>/^archive\/[a-z0-9-]+\.part-\d+\.txt$/.test(p)))throw Error('无效中文版分片');
+   html=(await Promise.all(manifest.map(readText))).join('');
+  }else{
+   if(!safeId(manifest.source)||!/^transfer-love-\d+-zh-text\.json$/.test(manifest.translations)||!/^\d+-sc$/.test(manifest.fontPrefix))throw Error('无效中文版清单');
+   const [source,translations,regular,bold]=await Promise.all([
+    readOriginal(manifest.source),
+    readText('archive/'+manifest.translations).then(JSON.parse),
+    fontData('transfer-love/fonts/'+manifest.fontPrefix+'-400.woff'),
+    fontData('transfer-love/fonts/'+manifest.fontPrefix+'-700.woff')
+   ]);
+   const doc=new DOMParser().parseFromString(source,'text/html');
+   const walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT),nodes=[];
+   while(walker.nextNode())if(walker.currentNode.textContent.trim())nodes.push(walker.currentNode);
+   if(nodes.length!==manifest.textNodes||!Array.isArray(translations)||translations.length!==nodes.length||translations.some(t=>typeof t!=='string'||!t.trim()))throw Error('原文与译文数量不一致，请返回书架');
+   nodes.forEach((n,i)=>{n.textContent=translations[i]});
+   doc.documentElement.lang='zh-CN';doc.title=translations[0];
+   const style=doc.createElement('style');
+   // Fill Chinese glyphs without changing the source's Korean/Latin typefaces or layout.
+   style.textContent=[['400',regular],['600 900',bold]].map(([w,data])=>'@font-face{font-family:"Postype Sans-serif KR";font-weight:'+w+';font-display:swap;src:url("data:font/woff;base64,'+data+'");unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF;}').join('\n');
+   doc.head.append(style);html='<!doctype html>\n'+doc.documentElement.outerHTML;
+  }
+  document.getElementById('label').textContent='中文版';
+ }
+ else html=await readOriginal(id);
+ const frame=document.getElementById('frame');frame.srcdoc=html;frame.hidden=false;document.getElementById('status').hidden=true;
+})().catch(e=>document.getElementById('status').textContent=e.message);
+</script>
+</html>
