@@ -1,0 +1,7 @@
+{
+  "source": "office-request",
+  "translations": "office-request-zh-text.json",
+  "textNodes": 24,
+  "fontDirectory": "fonts",
+  "fontPrefix": "office-request-sc"
+}
