@@ -72,7 +72,7 @@ const BUILTINS={
  'good-7':{path:'good-7.json',zh:'好人会谈一场糟糕的恋爱 · 第7章',ko:'좋은 사람은 나쁜 연애를 하게 돼 7',author:'RQ',count:114,series:'好人会谈一场糟糕的恋爱',part:'7',index:7,total:9,translation:'complete'},
  'good-8':{path:'good-8.json',zh:'好人会谈一场糟糕的恋爱 · 第8章',ko:'좋은 사람은 나쁜 연애를 하게 돼 8',author:'RQ',count:91,series:'好人会谈一场糟糕的恋爱',part:'8',index:8,total:9,translation:'complete'},
  'good-9':{path:'good-9.json',zh:'好人会谈一场糟糕的恋爱 · 第9章（完结）',ko:'좋은 사람은 나쁜 연애를 하게 돼 9 (完)',author:'RQ',count:87,series:'好人会谈一场糟糕的恋爱',part:'9',index:9,total:9,translation:'complete'},
- "one-room-paradise-1":{"layoutPage":"archive-view.html?file=one-room-paradise-1","zh":"单间天堂 · 第1章","ko":"원룸 파라다이스 1","author":"데님","series":"单间天堂","part":"1","index":1,"total":5,"translation":"ko-only"},
+ "one-room-paradise-1":{"layoutPage":"archive-view.html?file=one-room-paradise-1-zh","zh":"单间天堂 · 第1章","ko":"원룸 파라다이스 1","author":"데님","series":"单间天堂","part":"1","index":1,"total":5,"translation":"zh-complete"},
  "one-room-paradise-2":{"layoutPage":"archive-view.html?file=one-room-paradise-2","zh":"单间天堂 · 第2章","ko":"원룸 파라다이스 2","author":"데님","series":"单间天堂","part":"2","index":2,"total":5,"translation":"ko-only"},
  "one-room-paradise-3":{"layoutPage":"archive-view.html?file=one-room-paradise-3","zh":"单间天堂 · 第3章","ko":"원룸 파라다이스 3","author":"데님","series":"单间天堂","part":"3","index":3,"total":5,"translation":"ko-only"},
  "one-room-paradise-4":{"layoutPage":"archive-view.html?file=one-room-paradise-4","zh":"单间天堂 · 第4章","ko":"원룸 파라다이스 4","author":"데님","series":"单间天堂","part":"4","index":4,"total":5,"translation":"ko-only"},
