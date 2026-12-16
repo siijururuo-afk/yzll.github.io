@@ -56,7 +56,7 @@ async function fontData(path){
    style.textContent=[['400',regular],['600 900',bold]].map(([w,data])=>'@font-face{font-family:"Postype Sans-serif KR";font-weight:'+w+';font-display:swap;src:url("data:font/woff;base64,'+data+'");unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF;}').join('\n');
    doc.head.append(style);html='<!doctype html>\n'+doc.documentElement.outerHTML;
   }
-  document.getElementById('label').textContent=isPartial?'部分中文 · 后段韩文未译':'中文版';
+  document.getElementById('label').textContent=isPartial?'部分中文 · 含韩文未译段落':'中文版';
  }
  else html=await readOriginal(id);
  const frame=document.getElementById('frame');frame.srcdoc=html;frame.hidden=false;document.getElementById('status').hidden=true;

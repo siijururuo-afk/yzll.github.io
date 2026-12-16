@@ -1,0 +1,11 @@
+{
+  "source": "one-room-paradise-5",
+  "translations": "one-room-paradise-5-zh-text.json",
+  "textNodes": 114,
+  "fontDirectory": "fonts",
+  "fontPrefix": "one-room-paradise-5-sc",
+  "translationStatus": "partial-zh",
+  "translatedTextNodes": 70,
+  "untranslatedTextNodes": 43,
+  "sourceUrlNodes": 1
+}
