@@ -24,7 +24,7 @@ const BUILTINS={
  "house-rose-setting":{"layoutPage":"archive-view.html?file=house-rose-setting-zh","zh":"House Of Rose","ko":"House Of Rose","author":"낭창인생(NC)","series":"House Of Rose","part":"原文件 House Of Rose","index":0,"translation":"zh-complete"},
  "live-right":{"layoutPage":"archive-view.html?file=live-right","zh":"好好生活吧","ko":"똑바로 살자","author":"RQ","part":"正文","translation":"ko-only"},
  "what-is-love":{"layoutPage":"archive-view.html?file=what-is-love-zh","zh":"爱情是什么？","ko":"사랑이 뭔데?","author":"RQ","part":"正文","translation":"zh-complete"},
- "reply-2019-1":{"layoutPage":"archive-view.html?file=reply-2019-1","zh":"请回答2019","ko":"응답하라 2019(1)","author":"연연","series":"请回答2019","part":"1","index":1,"translation":"ko-only"},
+ "reply-2019-1":{"layoutPage":"archive-view.html?file=reply-2019-1-zh","zh":"请回答2019","ko":"응답하라 2019(1)","author":"연연","series":"请回答2019","part":"1","index":1,"translation":"zh-complete"},
  "transfer-love-1":{layoutPage:"transfer-love/01.html",zh:"换乘恋爱（1）",ko:"환승연애(1)",author:"샛별",series:"换乘恋爱",part:"换乘恋爱（1）",count:236,index:1},
  "transfer-love-2":{layoutPage:"transfer-love/02.html",zh:"换乘恋爱（2）",ko:"환승연애(2)",author:"샛별",series:"换乘恋爱",part:"换乘恋爱（2）",count:277,index:2},
  'groomsman':{path:'groomsman.json',zh:'伴郎',ko:'들러리',author:'다이빈',count:103,part:'正文',translation:'zh-complete'},
