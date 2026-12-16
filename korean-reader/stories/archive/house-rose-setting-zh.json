@@ -1,0 +1,7 @@
+{
+  "source": "house-rose-setting",
+  "translations": "house-rose-setting-zh-text.json",
+  "textNodes": 75,
+  "fontDirectory": "fonts",
+  "fontPrefix": "house-rose-setting-sc"
+}

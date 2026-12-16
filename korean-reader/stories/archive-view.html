@@ -29,18 +29,19 @@ async function fontData(path){
  const id=new URLSearchParams(location.search).get('file');
  if(!safeId(id))throw Error('无效文件');
  let html;
- if(id.startsWith('transfer-love-zh-')){
+ if(id.startsWith('transfer-love-zh-')||id.endsWith('-zh')){
   const manifest=JSON.parse(await readText('archive/'+id+'.json'));
   if(Array.isArray(manifest)){
    if(!manifest.every(p=>/^archive\/[a-z0-9-]+\.part-\d+\.txt$/.test(p)))throw Error('无效中文版分片');
    html=(await Promise.all(manifest.map(readText))).join('');
   }else{
-   if(!safeId(manifest.source)||!/^transfer-love-\d+-zh-text\.json$/.test(manifest.translations)||!/^\d+-sc$/.test(manifest.fontPrefix))throw Error('无效中文版清单');
+   const fontDirectory=manifest.fontDirectory||'transfer-love/fonts';
+   if(!safeId(manifest.source)||!(/^[a-z0-9-]+-zh-text\.json$/).test(manifest.translations)||!(/^[a-z0-9-]+-sc$/).test(manifest.fontPrefix)||!['fonts','transfer-love/fonts'].includes(fontDirectory))throw Error('无效中文版清单');
    const [source,translations,regular,bold]=await Promise.all([
     readOriginal(manifest.source),
     readText('archive/'+manifest.translations).then(JSON.parse),
-    fontData('transfer-love/fonts/'+manifest.fontPrefix+'-400.woff'),
-    fontData('transfer-love/fonts/'+manifest.fontPrefix+'-700.woff')
+    fontData(fontDirectory+'/'+manifest.fontPrefix+'-400.woff'),
+    fontData(fontDirectory+'/'+manifest.fontPrefix+'-700.woff')
    ]);
    const doc=new DOMParser().parseFromString(source,'text/html');
    const walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT),nodes=[];

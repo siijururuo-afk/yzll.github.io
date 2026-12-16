@@ -1,0 +1,7 @@
+{
+  "source": "what-is-love",
+  "translations": "what-is-love-zh-text.json",
+  "textNodes": 127,
+  "fontDirectory": "fonts",
+  "fontPrefix": "what-is-love-sc"
+}
