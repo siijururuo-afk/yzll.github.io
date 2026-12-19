@@ -1,0 +1,8 @@
+{
+  "source": "hot-day",
+  "translations": "hot-day-zh-text.json",
+  "textNodes": 138,
+  "fontDirectory": "fonts",
+  "fontPrefix": "hot-day-sc",
+  "translationStatus": "zh-complete"
+}
