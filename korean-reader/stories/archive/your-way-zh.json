@@ -1,0 +1,10 @@
+{
+  "source": "your-way",
+  "translations": "your-way-zh-text.json",
+  "textNodes": 416,
+  "fontDirectory": "fonts",
+  "fontPrefix": "your-way-sc",
+  "translationStatus": "partial-zh",
+  "translatedTextNodes": 100,
+  "untranslatedTextNodes": 316
+}

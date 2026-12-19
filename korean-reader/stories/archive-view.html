@@ -50,8 +50,8 @@ async function fontData(path){
    const doc=new DOMParser().parseFromString(source,'text/html');
    const walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT),nodes=[];
    while(walker.nextNode())if(walker.currentNode.textContent.trim())nodes.push(walker.currentNode);
-   if(nodes.length!==manifest.textNodes||!Array.isArray(translations)||translations.length!==nodes.length||translations.some(t=>typeof t!=='string'||!t.trim()))throw Error('原文与译文数量不一致，请返回书架');
-   nodes.forEach((n,i)=>{n.textContent=translations[i]});
+   if(nodes.length!==manifest.textNodes||!Array.isArray(translations)||translations.length!==nodes.length||translations.some((t,i)=>!(isPartial&&i>0&&t===null)&&(typeof t!=='string'||!t.trim())))throw Error('原文与译文数量不一致，请返回书架');
+   nodes.forEach((n,i)=>{if(translations[i]!==null)n.textContent=translations[i]});
    doc.documentElement.lang='zh-CN';doc.title=translations[0];
    const style=doc.createElement('style');
    // Fill Chinese glyphs without changing the source's Korean/Latin typefaces or layout.
