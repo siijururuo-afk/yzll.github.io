@@ -3,8 +3,8 @@
   "translations": "one-room-paradise-4-zh-text.json",
   "textNodes": 121,
   "fontDirectory": "fonts",
-  "fontPrefix": "one-room-paradise-45-sc",
-  "translationStatus": "zh-with-summaries",
+  "fontPrefix": "one-room-paradise-45-final-sc",
+  "translationStatus": "zh-complete",
   "translatedTextNodes": 120,
   "untranslatedTextNodes": 0,
   "sourceUrlNodes": 1
