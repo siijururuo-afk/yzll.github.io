@@ -22,7 +22,7 @@ const BUILTINS={
  "hot-day":{"layoutPage":"archive-view.html?file=hot-day-zh","zh":"天气很热，你又轻浮","ko":"날은 덥고 너는 헤프고","author":"RQ","part":"正文","translation":"zh-complete"},
  "military-love":{"layoutPage":"archive-view.html?file=military-love-zh","zh":"一等兵末、上等兵初，万事皆休","ko":"일말상초 다망사","author":"RQ","part":"正文","translation":"zh-complete"},
  "house-rose-setting":{"layoutPage":"archive-view.html?file=house-rose-setting-zh","zh":"House Of Rose","ko":"House Of Rose","author":"낭창인생(NC)","series":"House Of Rose","part":"原文件 House Of Rose","index":0,"translation":"zh-complete"},
- "live-right":{"layoutPage":"archive-view.html?file=live-right","zh":"好好生活吧","ko":"똑바로 살자","author":"RQ","part":"正文","translation":"ko-only"},
+ "live-right":{"layoutPage":"archive-view.html?file=live-right-zh","zh":"好好生活吧","ko":"똑바로 살자","author":"RQ","part":"正文","translation":"partial-zh"},
  "what-is-love":{"layoutPage":"archive-view.html?file=what-is-love-zh","zh":"爱情是什么？","ko":"사랑이 뭔데?","author":"RQ","part":"正文","translation":"zh-complete"},
  "reply-2019-1":{"layoutPage":"archive-view.html?file=reply-2019-1-zh","zh":"请回答2019","ko":"응답하라 2019(1)","author":"연연","series":"请回答2019","part":"1","index":1,"translation":"zh-complete"},
  "transfer-love-1":{layoutPage:"transfer-love/01.html",zh:"换乘恋爱（1）",ko:"환승연애(1)",author:"샛별",series:"换乘恋爱",part:"换乘恋爱（1）",count:236,index:1},

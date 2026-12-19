@@ -30,6 +30,7 @@ async function fontData(path){
  if(!safeId(id))throw Error('无效文件');
  let html;
  let isPartial=false;
+ let hasSummaries=false;
  if(id.startsWith('transfer-love-zh-')||id.endsWith('-zh')){
   const manifest=JSON.parse(await readText('archive/'+id+'.json'));
   if(Array.isArray(manifest)){
@@ -37,6 +38,7 @@ async function fontData(path){
    html=(await Promise.all(manifest.map(readText))).join('');
   }else{
    isPartial=manifest.translationStatus==='partial-zh';
+   hasSummaries=manifest.translationStatus==='zh-with-summaries';
    const fontDirectory=manifest.fontDirectory||'transfer-love/fonts';
    if(!safeId(manifest.source)||!(/^[a-z0-9-]+-zh-text\.json$/).test(manifest.translations)||!(/^[a-z0-9-]+-sc$/).test(manifest.fontPrefix)||!['fonts','transfer-love/fonts'].includes(fontDirectory))throw Error('无效中文版清单');
    const [source,translations,regular,bold]=await Promise.all([
@@ -56,7 +58,7 @@ async function fontData(path){
    style.textContent=[['400',regular],['600 900',bold]].map(([w,data])=>'@font-face{font-family:"Postype Sans-serif KR";font-weight:'+w+';font-display:swap;src:url("data:font/woff;base64,'+data+'");unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF;}').join('\n');
    doc.head.append(style);html='<!doctype html>\n'+doc.documentElement.outerHTML;
   }
-  document.getElementById('label').textContent=isPartial?'部分中文 · 含韩文未译段落':'中文版';
+  document.getElementById('label').textContent=hasSummaries?'中文版 · 部分段落为概述':isPartial?'部分中文 · 含韩文未译段落':'中文版';
  }
  else html=await readOriginal(id);
  const frame=document.getElementById('frame');frame.srcdoc=html;frame.hidden=false;document.getElementById('status').hidden=true;

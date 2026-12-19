@@ -1,0 +1,9 @@
+{
+  "source": "live-right",
+  "translations": "live-right-zh-text.json",
+  "textNodes": 175,
+  "fontDirectory": "fonts",
+  "fontPrefix": "live-right-sc",
+  "translationStatus": "zh-with-summaries",
+  "summarizedTextNodes": 13
+}
